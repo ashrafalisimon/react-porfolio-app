@@ -4,10 +4,10 @@ import { HiOutlineMail } from "react-icons/hi";
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     return (
-        <header className="flex justify-between items-center p-6 relative">
+        <header className="flex justify-between items-center p-6 relative border-b border-gray-500 mx-3">
             <div className="flex items-center gap-2">
                 <span className="p-1 bg-gray-50/80 rounded-full"><HiOutlineMail className="text-black" /></span>
-                <span>hello@dev.com</span>
+                <span className={`${isMenuOpen ? "hidden" : "block"}`}>hello@dev.com</span>
             </div>
 
             {/* mobile menu */}
@@ -33,6 +33,21 @@ const Navbar = () => {
                     </li>
                 </ul>
             </nav>
+
+
+            {/* mobile menu content */}
+            <nav className={`fixed md:hidden top-0 right-0 h-screen w-64 bg-black/95 transform transition-transform duration-300 ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'} flex items-center justify-center z-20`}>
+                <ul className="flex flex-col space-y-8 text-center">
+                    <li> <a onClick={() => setIsMenuOpen(false)} href="#" className="text-gray-300   hover:text-white text-xl" ></a>LinkedIn </li>
+                    <li> <a onClick={() => setIsMenuOpen(false)} href="#" className="text-gray-300   hover:text-white text-xl" ></a> Dribble </li>
+                    <li> <a onClick={() => setIsMenuOpen(false)} href="#" className="text-gray-300   hover:text-white text-xl" ></a> Instagram </li>
+                </ul>
+            </nav>
+            {/* overlay */}
+            {isMenuOpen && (
+                <div className="fixed md:hidden inset-0 bg-black/50 z-30" onClick={() => setIsMenuOpen(false)}></div>
+            )}
+
         </header>
     )
 }
