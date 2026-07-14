@@ -22,7 +22,7 @@ const Hero = () => {
                         animate={nameTagAnimation.animate}
                         transition={nameTagAnimation.transition}
                         style={{ transformOrigin: "center center" }}
-                        className="absolute -rotate-6 -top-0 -right-32 z-30 bg-white text-black px-4 py-2 rounded-full shadow-lg ">
+                        className="absolute -rotate-6 -top-0 -right-32 z-20 bg-white text-black px-4 py-2 rounded-full shadow-lg ">
                         <p className="text-xm font-medium">Kawsar Ahmed 👋🏼</p>
                     </motion.div>
 
